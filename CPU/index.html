@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CPU Scheduling Simulator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <h1>CPU Scheduling Simulator</h1>
+        <p>
+          Compare Round Robin, Priority Scheduling, First Come First Serve, and
+          Shortest Job First.
+        </p>
+      </header>
+
+      <section class="panel">
+        <div class="controls-row">
+          <div class="control-group">
+            <label for="algorithm">Algorithm</label>
+            <select id="algorithm">
+              <option value="fcfs">First Come First Serve</option>
+              <option value="sjf">Shortest Job First</option>
+              <option value="priority">Priority Scheduling</option>
+              <option value="rr">Round Robin</option>
+            </select>
+          </div>
+          <div class="control-group hidden" id="quantum-group">
+            <label for="quantum">Time Quantum</label>
+            <input id="quantum" type="number" min="1" value="2" />
+          </div>
+        </div>
+
+        <div class="table-actions">
+          <button id="add-process">Add Process</button>
+          <button id="reset-table" class="secondary">Reset</button>
+        </div>
+
+        <table id="process-table">
+          <thead>
+            <tr>
+              <th>Process</th>
+              <th>Arrival Time</th>
+              <th>Burst Time</th>
+              <th>Priority</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <div class="buttons-row">
+          <button id="simulate">Simulate</button>
+        </div>
+      </section>
+
+      <section class="panel results-panel">
+        <h2>Results</h2>
+        <div id="summary" class="summary"></div>
+        <div id="output-table"></div>
+        <div id="gantt" class="gantt"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

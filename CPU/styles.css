@@ -1,0 +1,204 @@
+:root {
+  color-scheme: dark;
+  color: #f8fafc;
+  background: #0f172a;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1f2937 0%, #0b1120 60%);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.hero {
+  text-align: center;
+  padding: 20px 0 12px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.03em;
+}
+
+.hero p {
+  margin: 12px auto 0;
+  max-width: 700px;
+  color: #cbd5e1;
+}
+
+.panel {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 20px;
+  box-shadow: 0 25px 80px rgba(15, 23, 42, 0.45);
+  margin-top: 24px;
+  padding: 24px;
+}
+
+.controls-row,
+.buttons-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 220px);
+}
+
+label {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  color: #94a3b8;
+}
+
+input,
+select {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: #111827;
+  color: #f8fafc;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 18px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+
+button.secondary {
+  background: #334155;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+.table-actions {
+  margin: 18px 0 12px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(15, 23, 42, 0.95);
+}
+
+thead th {
+  text-align: left;
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+}
+
+#process-table button {
+  background: #ef4444;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.summary-card {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.summary-card strong {
+  display: block;
+  font-size: 1.25rem;
+}
+
+.gantt {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  align-items: stretch;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  overflow-x: auto;
+}
+
+.gantt-segment {
+  min-width: 60px;
+  padding: 12px 8px;
+  text-align: center;
+  background: #2563eb;
+  border-radius: 14px;
+  color: white;
+  position: relative;
+}
+
+.gantt-segment::after {
+  content: attr(data-time);
+  display: block;
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .controls-row,
+  .buttons-row,
+  .table-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
